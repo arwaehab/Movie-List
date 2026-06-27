@@ -1,0 +1,52 @@
+<!-- Filter bar -->
+<div class="d-flex align-items-center gap-2 mb-3">
+  <label for="categorySelect" class="form-label m-0 text-white fs-5 fw-semibold">Category:</label>
+  <select
+    id="categorySelect"
+    name="category"
+    class="form-select w-auto"
+    [formControl]="categoryCtrl">
+    <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+  </select>
+</div>
+
+
+<!-- Empty state -->
+<div *ngIf="movies.length === 0" class="alert alert-info py-2">
+  No movies found for this category.
+</div>
+
+<!-- Cards grid -->
+<div class="row g-4" *ngIf="movies.length > 0">
+  <div class="col-12 col-sm-6 col-lg-4" *ngFor="let m of movies">
+    <div class="card movie-card h-100">
+      <div class="img-ratio position-relative">
+        <img *ngIf="m.posterUrl; else noPoster" [src]="m.posterUrl" alt="{{m.title}}">
+        <ng-template #noPoster>
+          <div class="d-flex align-items-center justify-content-center h-100 w-100 text-muted">No Poster</div>
+        </ng-template>
+        <span class="{{ ratingBadge(m.rating).cls }}">{{ ratingBadge(m.rating).text }}</span>
+      </div>
+
+      <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <h5 class="card-title mb-0">{{ m.title }}</h5>
+          <span [class]="categoryClass(m.category)">{{ m.category }}</span>
+        </div>
+
+        <div class="small text-muted mb-1">
+          {{ m.category }} • {{ RATING_META[m.rating].code }}
+        </div>
+
+        <p class="card-text text-muted">{{ m.description | truncate:100 }}</p>
+      </div>
+
+      <div class="card-footer bg-white border-0 d-flex align-items-center justify-content-between">
+        <a class="btn btn-link p-0 me-2" [routerLink]="['/movies', m.id]">View details</a>
+        <button class="btn btn-sm btn-brand" [disabled]="wl.has(m.id)" (click)="wl.add(m.id)">
+          {{ wl.has(m.id) ? 'Added' : 'Add to Watchlist' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

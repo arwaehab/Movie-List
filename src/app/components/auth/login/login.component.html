@@ -1,0 +1,36 @@
+
+<div class="min-vh-100 d-flex align-items-center justify-content-center login-bg ">
+  <div class="card shadow-lg border-0 p-4 login-card form " @fadeInScale>
+    <form class="" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <h3 class="text-center mb-4 h2 ">Login</h3>
+
+      <div class="mb-3 input-box">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+        />
+      </div>
+
+      <div class="mb-3 input-box">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+        />
+      </div>
+
+      <div *ngIf="loginFailed" class="alert alert-danger p-2 text-center">
+        Invalid username or password.
+      </div>
+
+      <button type="submit" class="btn btn-gradient w-100i align-middle mt-2 button">
+        Login
+      </button>
+    </form>
+  </div>
+</div>
+
+

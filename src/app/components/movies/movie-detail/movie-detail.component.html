@@ -1,0 +1,36 @@
+<div *ngIf="movie; else notFound" class="row align-items-start g-4">
+  <div class="col-12 col-md-5">
+    <div class="card">
+      <div class="img-ratio">
+        <img *ngIf="movie.posterUrl; else noPoster" [src]="movie.posterUrl" alt="{{movie.title}}">
+        <ng-template #noPoster>
+          <div class="d-flex align-items-center justify-content-center h-100 w-100 text-muted">No Poster</div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-7">
+    <div class="card">
+      <div class="card-body">
+        <h3 class="mb-2">{{ movie.title }}</h3>
+
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="chip"><i class="bi bi-calendar3"></i> {{ movie.releaseYear }}</span>
+          <span class="chip"><i class="bi bi-person-video2"></i> {{ movie.director || '—' }}</span>
+          <span class="chip"><i class="bi bi-collection-play"></i> {{ movie.category }}</span>
+          <span class="chip">Rating: {{ RATING_META[movie.rating].code }} — {{ RATING_META[movie.rating].desc }}</span>
+
+        </div>
+
+        <p class="text-muted">{{ movie.description }}</p>
+
+        <a class="btn btn-secondary mt-2" routerLink="/movies/list"><i class="bi bi-arrow-left me-1"></i> Back</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <div class="alert alert-warning">Movie not found.</div>
+</ng-template>

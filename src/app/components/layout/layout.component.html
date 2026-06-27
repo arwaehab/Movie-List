@@ -1,0 +1,27 @@
+<nav class="navbar glass-nav nav-grid px-3">
+  <a class="navbar-brand" routerLink="/movies/list">VOX CINEMA</a>
+
+  <ul class="navbar-nav nav-center">
+    <li class="nav-item"><a routerLink="/movies/list" routerLinkActive="active" class="nav-link">Home</a></li>
+    <li class="nav-item"><a routerLink="/movies/add" routerLinkActive="active" class="nav-link">Add Movie</a></li>
+    <li class="nav-item"><a routerLink="/watchlist" routerLinkActive="active" class="nav-link">Watchlist</a></li>
+  </ul>
+
+  <button class="btn btn-outline-danger logout-btn" (click)="logout()">Logout</button>
+</nav>
+
+<main class="main container py-4">
+  <h2 *ngIf="isMoviesList" class="section-title">Movies</h2>
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="app-footer">
+  <div class="container">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <strong>VOX CINEMA</strong>
+      <span class="muted"> — Movie Watchlist Demo</span>
+    </div>
+    <div class="muted small">© {{year}} • Built with Angular</div>
+  </div>
+</footer>
